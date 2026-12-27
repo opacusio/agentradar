@@ -1,0 +1,14 @@
+.zcode-site/
+.zcode-site.json
+dev.log
+next-env.d.ts
+tsconfig.tsbuildinfo
+node_modules/
+.next/
+out/
+.env*
+data/subscribers.json
+data/feature-requests.json
+data/digest-drafts/
+*.log
+.DS_Store
