@@ -1,6 +1,8 @@
 // AgentRadar seed data — Part B.
-// Sources: official MCP registry via the Hello Retail open index (checked 2026-12-09)
-// and the Loop Voice ecommerce MCP guide (checked 2026-12-21).
+// Sources: official MCP registry via the Hello Retail open index (checked 2026-12-09),
+// the Loop Voice ecommerce MCP guide (checked 2026-12-21),
+// and vendor announcements for entries marked verifiedVia "Vendor announcement"
+// (Fast Simon 2026-11-19, Yottaa 2026-01; both checked 2026-12-28).
 
 import type { RadarServer } from "./servers-data-a";
 
@@ -913,5 +915,43 @@ export const serversB: RadarServer[] = [
     x402: false,
     verified: "2026-12-09",
     verifiedVia: "Hello Retail open index",
+  },
+  {
+    slug: "fast-simon",
+    name: "Fast Simon MCP",
+    vendor: "Fast Simon",
+    category: "developer-tools",
+    audience: "developers",
+    oneLiner:
+      "Brings Fast Simon's SDK knowledge into Claude Code, Cursor, Windsurf and Cline — and, with a Reports API key, your store's analytics.",
+    description:
+      "Fast Simon's MCP server connects AI coding assistants to the Fast Simon platform: Claude Code, Claude, Cursor, Windsurf and Cline get the SDK knowledge needed to build storefront integrations in hours instead of weeks. With a Reports API key from your dashboard, the assistant can also read your store's analytics. The server is read-only by design — it never changes your store — and the API key is never stored or logged. Announced November 19, 2026.",
+    auth: "Reports API key",
+    canWrite: "no",
+    status: "Live",
+    url: "https://www.fastsimon.com/solutions/mcp-server",
+    registryId: null,
+    x402: false,
+    verified: "2026-12-28",
+    verifiedVia: "Vendor announcement",
+  },
+  {
+    slug: "yottaa",
+    name: "Yottaa Performance MCP",
+    vendor: "Yottaa",
+    category: "analytics-profit",
+    audience: "store-team",
+    oneLiner:
+      "A remote MCP server that puts real-user performance and conversion data — Core Web Vitals, anomalies, third-party impact — inside AI workflows.",
+    description:
+      "Yottaa's remote, cloud-hosted MCP server exposes real user monitoring (RUM) performance and conversion data through purpose-built tools: Core Web Vitals, page-level metrics, anomalies, JavaScript errors, third-party impact and session behavior. For stores with Yottaa conversion tracking, metrics like LCP and INP connect directly to conversion rates and revenue, enabling ROI-based performance decisions. Setup is a single JSON entry with a server URL and an authentication token — no local installs. Yottaa positions it as the first MCP server from an eCommerce-focused performance vendor.",
+    auth: "Auth token",
+    canWrite: "unknown",
+    status: "Live",
+    url: "https://www.yottaa.com/introducing-the-yottaa-mcp-server",
+    registryId: null,
+    x402: false,
+    verified: "2026-12-28",
+    verifiedVia: "Vendor announcement",
   },
 ];
