@@ -1,0 +1,61 @@
+name: Deploy to VPS
+
+# Build the AgentRadar standalone stage and stream it to the production
+# VPS. The remote side is a forced-command deploy
+# (/usr/local/bin/agentradar-deploy) that reads the tarball from stdin,
+# preserves runtime data (subscribers, feature requests, digest drafts)
+# and restarts the systemd service.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (Next.js standalone)
+        run: npm run build
+
+      - name: Assemble stage
+        run: |
+          mkdir -p stage/.next/static
+          cp -r .next/standalone/. stage/
+          cp -r .next/static/. stage/.next/static/
+          cp -r public stage/public
+          mkdir -p stage/data
+          printf '[]\n' > stage/data/subscribers.json
+          printf '[]\n' > stage/data/feature-requests.json
+          echo "$GITHUB_SHA" > stage/REVISION
+
+      - name: Pack
+        run: tar czf stage.tar.gz -C stage .
+
+      - name: Deploy over SSH (forced command reads tarball from stdin)
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" < stage.tar.gz
