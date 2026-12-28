@@ -1,0 +1,7 @@
+# Private runtime data — never publish to a public repo.
+admin-key.txt
+subscribers.json
+feature-requests.json
+digest-drafts/
+digest-issues/
+outreach-queue.md

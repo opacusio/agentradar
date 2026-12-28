@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const CONTACT_EMAIL = "hello@agentradar.tech";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-800/80 bg-[#060a10]">
@@ -25,6 +27,14 @@ export function SiteFooter() {
           <p className="mt-2 leading-relaxed">
             Listing is free. Featured placements and digest sponsorships are paid in
             crypto (USDT, USDC, BTC) — no banks, any country.
+          </p>
+          <p className="mt-3">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-medium text-emerald-300 hover:text-emerald-200"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 The open catalog of MCP servers and AI agents for e-commerce.
 
-Website: https://agentradar-8yyq.zai-ai.site (agentradar.tech is coming online)
+Website: https://agentradar.tech
 
 ## What's inside
 
@@ -23,7 +23,7 @@ Open an issue with the "Add server" template, or submit a PR adding a `RadarServ
 
 ## Featured listings
 
-A pinned top spot in your category plus inclusion in the weekly digest — $49/month, USDT (TRC-20) accepted. Details: https://agentradar-8yyq.zai-ai.site/get-featured
+A pinned top spot in your category plus inclusion in the weekly digest — $49/month, USDT (TRC-20) accepted. Details: https://agentradar.tech/get-featured
 
 ## License
 

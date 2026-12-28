@@ -135,6 +135,17 @@ export default function GetFeaturedPage() {
             verification results or category ordering. Verified data on this site comes
             from the official MCP registry and vendor documentation — see our methodology.
           </div>
+
+          <p className="mt-4 text-xs leading-relaxed text-slate-500">
+            Questions before paying? Write to{" "}
+            <a
+              href="mailto:hello@agentradar.tech"
+              className="font-medium text-emerald-300 hover:text-emerald-200"
+            >
+              hello@agentradar.tech
+            </a>{" "}
+            — we reply within a day.
+          </p>
         </div>
         <div>
           <h2 className="text-xl font-bold text-slate-100">Request placement</h2>

@@ -55,6 +55,34 @@ export function addSubscriber(email: string): { ok: boolean; error?: string } {
   return { ok: true };
 }
 
+export function getSubscribers(): Subscriber[] {
+  const file = ensureFile("subscribers.json");
+  return readJson<Subscriber>(file);
+}
+
+export function getFeatureRequests(): FeaturedRequest[] {
+  const file = ensureFile("feature-requests.json");
+  return readJson<FeaturedRequest>(file);
+}
+
+// Merge entries (dedup by email); used to restore the list after an instance restart.
+export function importSubscribers(
+  entries: { email?: string; createdAt?: string }[],
+): { added: number; total: number } {
+  const file = ensureFile("subscribers.json");
+  const rows = readJson<Subscriber>(file);
+  let added = 0;
+  for (const entry of entries ?? []) {
+    const email = (entry?.email ?? "").trim();
+    if (!EMAIL_RE.test(email)) continue;
+    if (rows.some((s) => s.email.toLowerCase() === email.toLowerCase())) continue;
+    rows.push({ email, createdAt: entry.createdAt ?? new Date().toISOString() });
+    added += 1;
+  }
+  if (added > 0) fs.writeFileSync(file, JSON.stringify(rows, null, 2));
+  return { added, total: rows.length };
+}
+
 const TIERS = ["featured-listing", "digest-sponsorship", "vendor-report"];
 
 export function addFeaturedRequest(input: {

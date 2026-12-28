@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://agentradar.tech"),
   title: {
     default: "AgentRadar — MCP servers & AI agents for e-commerce",
     template: "%s · AgentRadar",
